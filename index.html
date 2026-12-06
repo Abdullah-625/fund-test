@@ -1,0 +1,19 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<body style="font-family:sans-serif;padding:16px">
+<h3>Connection test</h3>
+<button id="b" style="font-size:20px;padding:14px 24px">Test পাঠাও</button>
+<pre id="out">এখনো কিছু হয়নি</pre>
+<script>
+const URL_ = 'PASTE_URL_HERE';
+document.getElementById('b').onclick = async () => {
+  const out = document.getElementById('out');
+  out.textContent = 'পাঠানো হচ্ছে...';
+  try {
+    const t0 = Date.now();
+    const r = await fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ name: 'Riyad' }) });
+    const j = await r.json();
+    out.textContent = 'সফল (' + (Date.now() - t0) + ' ms)\n' + JSON.stringify(j, null, 2);
+  } catch (e) { out.textContent = 'ব্যর্থ: ' + e; }
+};
+</script>
